@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to bottom, #ffcccc, #ffe6e6);
+            color: #d63384;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+        .gif {
+            width: 80%;
+            max-width: 300px;
+            height: auto;
+            margin: 20px 0;
+        }
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 100%;
+            max-width: 300px;
+        }
+        button {
+            padding: 15px;
+            font-size: 1.5em;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        #yes {
+            background-color: #ff69b4;
+            color: white;
+        }
+        #no {
+            background-color: #ccc;
+            color: #666;
+            position: relative;
+        }
+        #message {
+            font-size: 1.2em;
+            margin-top: 20px;
+            display: none;
+        }
+        @media (min-width: 768px) {
+            h1 { font-size: 3em; }
+            .buttons { flex-direction: row; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <h1>hi annu! 
+Will you be my Valentine?</h1>
+    <img id="gif" class="gif" src="https://media.giphy.com/media/3o7TKz9bX9v9Kz9bXa/giphy.gif" alt="Begging kitten with googly eyes">
+    <div class="buttons">
+        <button id="yes">Yes</button>
+        <button id="no">No</button>
+    </div>
+    <p id="message">Yay! You're my Valentine! 💖</p>
+
+    <script>
+        const noButton = document.getElementById('no');
+        const yesButton = document.getElementById('yes');
+        const gif = document.getElementById('gif');
+        const message = document.getElementById('message');
+
+        // Function to move the "No" button to a random position
+        function moveNoButton() {
+            const maxX = window.innerWidth - noButton.offsetWidth - 40; // Account for padding
+            const maxY = window.innerHeight - noButton.offsetHeight - 200; // Avoid bottom area
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            noButton.style.position = 'absolute';
+            noButton.style.left = randomX + 'px';
+            noButton.style.top = randomY + 'px';
+        }
+
+        // On mobile, use touchstart instead of hover
+        if ('ontouchstart' in window) {
+            noButton.addEventListener('touchstart', moveNoButton);
+        } else {
+            noButton.addEventListener('mouseover', moveNoButton);
+        }
+
+        // Handle "Yes" click
+        yesButton.addEventListener('click', () => {
+            gif.src = 'https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif'; // Celebratory GIF (fireworks)
+            message.style.display = 'block';
+            noButton.style.display = 'none'; // Hide "No" button
+        });
+    </script>
+</body>
+</html>
